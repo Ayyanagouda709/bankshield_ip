@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Login - BankShield{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Bank Login</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Admin-Only Registration:</strong> Account creation is handled by bank administrators. 
+                    If you need an account, please contact the bank administration.
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary w-100 mt-3">Login</button>
+                </form>
+                
+                <div class="text-center mt-3">
+                    <a href="{% url 'forgot_password' %}">🔑 Forgot your password?</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-body text-center">
+                <h6>New to BankShield?</h6>
+                <p class="mb-2 small text-muted">Account registration is available through bank branches only.</p>
+                <p class="mb-0 small text-muted">Visit your nearest branch to open an account.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

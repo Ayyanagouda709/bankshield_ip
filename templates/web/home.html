@@ -1,0 +1,150 @@
+{% extends 'web/base.html' %}
+
+{% block title %}Home - Secure Banking Application{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Secure Banking Application</h1>
+                <p class="lead mb-4">A project to prevent the money transfer using geo tracking features, with enterprise-level security, real-time monitoring, and advanced authentication mechanisms.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'dashboard' %}" class="btn btn-light btn-lg">
+                            <i class="fas fa-tachometer-alt me-2"></i>Go to Dashboard
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login' %}" class="btn btn-light btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>Bank Login
+                        </a>
+                    {% endif %}
+                    
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="position-relative">
+                    <div class="display-1">🏦</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% comment %} <!-- Stats Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3">
+                <div class="stats-number">99.9%</div>
+                <p class="text-muted">Uptime</p>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-number">256-bit</div>
+                <p class="text-muted">Encryption</p>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-number">24/7</div>
+                <p class="text-muted">Monitoring</p>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-number">0</div>
+                <p class="text-muted">Security Breaches</p>
+            </div>
+        </div>
+    </div>
+</section> {% endcomment %}
+
+<!-- Features Section -->
+<section id="features" class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="display-5 fw-bold mb-3">Advanced Security Features</h2>
+                <p class="lead text-muted">Security measures to protect the financial transactions</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for feature in features %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card feature-card h-100 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="display-6 mb-3">{{ feature|slice:":2" }}</div>
+                        <h5 class="card-title">{{ feature|slice:"2:" }}</h5>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Students Preview Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="display-5 fw-bold mb-3">Project By,</h2>
+                <p class="lead text-muted">Computer Science Engineering - Cybersecurity</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3">
+                <div class="card student-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="display-1">👨‍💻</div>
+                        <h5>Ayyanagouda M </h5>
+                        <p class="text-muted">CSE - Cybersecurity</p>
+                        <span class="badge college-badge">1VE22CY010</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card student-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="display-1">👨‍💻</div>
+                        <h5>Vishnuvardhan C H</h5>
+                        <p class="text-muted">CSE - Cybersecurity</p>
+                        <span class="badge college-badge">1VE22CY059</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card student-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="display-1">👨‍💻</div>
+                        <h5>Akash S</h5>
+                        <p class="text-muted">CSE - Cybersecurity</p>
+                        <span class="badge college-badge">1VE23CY400</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card student-card h-100 text-center">
+                    <div class="card-body">
+                        <div class="display-1">👨‍💻</div>
+                        <h5>Akash S</h5>
+                        <p class="text-muted">CSE - Cybersecurity</p>
+                        <span class="badge college-badge">1VE23CY400</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Colleges Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <img src="https://library.svcengg.edu.in/wp-content/uploads/2023/03/SVCE-LOGO-black-01-1024x1024.jpg" alt="logo" style="height: 200px;">
+                <h2 class="display-5 fw-bold mb-3">SRI VENKATESHWARA COLLEGE OF ENGINEERING AUTONOMOUS INSTITUTE</h2>
+                <p class="lead text-muted">Kempegowda International Airport Bengaluru Road, <br>Vidya Nagar, Central Telecom Society, Bengaluru -  562157</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

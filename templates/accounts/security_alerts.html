@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+
+{% block title %}Security Alerts - Banking App{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Security Alerts</h2>
+            <div>
+                <span class="badge bg-primary">{{ total_alerts }} Total</span>
+                {% if high_severity_alerts %}
+                <span class="badge bg-danger ms-1">{{ high_severity_alerts }} High</span>
+                {% endif %}
+                {% if unresolved_alerts %}
+                <span class="badge bg-warning ms-1">{{ unresolved_alerts }} Active</span>
+                {% endif %}
+            </div>
+        </div>
+        
+        {% if alerts %}
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Recent Security Events</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for alert in alerts %}
+                    <div class="list-group-item {% if not alert.is_resolved %}list-group-item-warning{% endif %}">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <h6 class="mb-0">
+                                        {% if alert.alert_type == 'UNAUTHORIZED_IP' %}
+                                        🚨 Unauthorized IP Attempt
+                                        {% elif alert.alert_type == 'SUSPICIOUS_LOGIN' %}
+                                        ⚠️ Suspicious Login
+                                        {% elif alert.alert_type == 'OTP_VERIFICATION' %}
+                                        🔐 OTP Verification
+                                        {% elif alert.alert_type == 'IP_WHITELIST_ADD' %}
+                                        ✅ IP Whitelist Added
+                                        {% elif alert.alert_type == 'IP_WHITELIST_REMOVE' %}
+                                        🗑️ IP Whitelist Removed
+                                        {% elif alert.alert_type == 'PASSWORD_RESET_REQUEST' %}
+                                        🔑 Password Reset Requested
+                                        {% elif alert.alert_type == 'PASSWORD_RESET_SUCCESS' %}
+                                        ✅ Password Reset Success
+                                        {% else %}
+                                        ℹ️ Security Alert
+                                        {% endif %}
+                                    </h6>
+                                    <small class="text-muted">{{ alert.timestamp|date:"M d, Y H:i" }}</small>
+                                </div>
+                                
+                                <div class="mb-2">
+                                    <strong>IP Address:</strong> 
+                                    <code>{{ alert.ip_address }}</code>
+                                    {% if alert.get_location_summary != 'Location details unavailable' %}
+                                    <span class="badge bg-info ms-2">{{ alert.get_location_summary }}</span>
+                                    {% endif %}
+                                </div>
+                                
+                                <p class="mb-2 text-muted">{{ alert.description }}</p>
+                                
+                                <!-- IP Details Accordion -->
+                                {% if alert.get_ip_details %}
+                                <div class="accordion accordion-flush" id="ipDetails{{ alert.id }}">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed py-2" type="button" 
+                                                    data-bs-toggle="collapse" 
+                                                    data-bs-target="#ipCollapse{{ alert.id }}" 
+                                                    aria-expanded="false">
+                                                <small>🌍 View IP Details</small>
+                                            </button>
+                                        </h2>
+                                        <div id="ipCollapse{{ alert.id }}" class="accordion-collapse collapse" 
+                                             data-bs-parent="#ipDetails{{ alert.id }}">
+                                            <div class="accordion-body">
+                                                <div class="row small">
+                                                    <div class="col-md-6">
+                                                        <strong>Location:</strong><br>
+                                                        {{ alert.get_ip_details.city }}, {{ alert.get_ip_details.region }}<br>
+                                                        {{ alert.get_ip_details.country_name }} ({{ alert.get_ip_details.country }})<br>
+                                                        Postal: {{ alert.get_ip_details.postal }}
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <strong>Network:</strong><br>
+                                                        ISP: {{ alert.get_ip_details.org }}<br>
+                                                        Timezone: {{ alert.get_ip_details.timezone }}<br>
+                                                        Hostname: {{ alert.get_ip_details.hostname }}
+                                                    </div>
+                                                </div>
+                                                {% if alert.get_ip_details.coordinates and alert.get_ip_details.coordinates != 'Unknown' %}
+                                                <div class="mt-2">
+                                                    <strong>Coordinates:</strong> {{ alert.get_ip_details.coordinates }}
+                                                </div>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+                                
+                                {% if alert.user_agent %}
+                                <p class="mb-0 small mt-2"><strong>Device:</strong> {{ alert.user_agent|truncatewords:8 }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="ms-3">
+                                {% if not alert.is_resolved %}
+                                <span class="badge bg-warning">Active</span>
+                                {% else %}
+                                <span class="badge bg-success">Resolved</span>
+                                {% endif %}
+                                <span class="badge bg-{% if alert.severity == 'HIGH' %}danger{% elif alert.severity == 'MEDIUM' %}warning{% else %}info{% endif %} mt-1">
+                                    {{ alert.severity }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <div class="mb-3" style="font-size: 3rem;">🛡️</div>
+                <h4 class="text-muted">No Security Alerts</h4>
+                <p class="text-muted">Your account security is up to date. No recent alerts.</p>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h5 class="alert-heading">Enhanced Security Monitoring</h5>
+                    <p class="mb-2">Your security alerts now include IP geolocation details:</p>
+                    <ul class="mb-0">
+                        <li><strong>IP Location:</strong> City, region, and country information</li>
+                        <li><strong>ISP Details:</strong> Internet Service Provider information</li>
+                        <li><strong>Network Type:</strong> Identification of private vs public IPs</li>
+                        <li><strong>Geographic Data:</strong> Coordinates and timezone information</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

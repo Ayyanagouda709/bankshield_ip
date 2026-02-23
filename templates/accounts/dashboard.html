@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - BankShield{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-1">Welcome, {{ user.get_full_name }}</h2>
+        <p class="text-muted mb-3">Account: {{ user.account_number }}</p>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="row mt-3">
+    <div class="col-6 col-md-4 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                    <span style="font-size: 2rem;">💸</span>
+                </div>
+                <h6 class="card-title">Transfer</h6>
+                <p class="card-text small flex-grow-1">Send money to other accounts</p>
+                <a href="{% url 'transfer' %}" class="btn btn-primary btn-sm mt-auto">Transfer</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                    <span style="font-size: 2rem;">💰</span>
+                </div>
+                <h6 class="card-title">Withdraw</h6>
+                <p class="card-text small flex-grow-1">Withdraw funds from your account</p>
+                <a href="{% url 'withdraw' %}" class="btn btn-warning btn-sm mt-auto">Withdraw</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 mb-3">
+        <div class="card text-center h-100">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-2">
+                    <span style="font-size: 2rem;">🛡️</span>
+                </div>
+                <h6 class="card-title">IP Whitelist</h6>
+                <p class="card-text small flex-grow-1">Manage secure IP addresses</p>
+                <a href="{% url 'ip_whitelist' %}" class="btn btn-info btn-sm mt-auto">Manage IPs</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Accounts -->
+<div class="row mt-4">
+    {% for account in accounts %}
+    <div class="col-12 col-md-6 mb-3">
+        <div class="card account-card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h5 class="card-title mb-1">{{ account.get_account_type_display }}</h5>
+                        <p class="text-muted small mb-2">Account: {{ account.account_number }}</p>
+                    </div>
+                    <span class="badge bg-success fs-6">₹{{ account.balance }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Recent Transactions -->
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Recent Transactions</h5>
+                <span class="badge bg-primary">{{ transactions|length }}</span>
+            </div>
+            <div class="card-body p-0">
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">Date</th>
+                                <th>Type</th>
+                                <th class="d-none d-md-table-cell">To/From</th>
+                                <th>Amount</th>
+                                <th class="d-none d-sm-table-cell">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td class="ps-3">
+                                    <div class="d-block d-md-none small">
+                                        {{ transaction.timestamp|date:"M d" }}<br>
+                                        <small class="text-muted">{{ transaction.timestamp|date:"H:i" }}</small>
+                                    </div>
+                                    <span class="d-none d-md-inline">
+                                        {{ transaction.timestamp|date:"M d, Y H:i" }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge 
+                                        {% if transaction.transaction_type == 'DEPOSIT' %}bg-success
+                                        {% elif transaction.transaction_type == 'WITHDRAWAL' %}bg-warning
+                                        {% else %}bg-primary{% endif %}">
+                                        {{ transaction.get_transaction_type_display|slice:":3" }}
+                                    </span>
+                                </td>
+                                <td class="d-none d-md-table-cell">
+                                    {% if transaction.to_account %}
+                                        {{ transaction.to_account.account_number }}
+                                    {% else %}
+                                        <em>Cash</em>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="{% if transaction.transaction_type == 'WITHDRAWAL' %}text-danger{% else %}text-success{% endif %}">
+                                        ₹{{ transaction.amount }}
+                                    </span>
+                                </td>
+                                <td class="d-none d-sm-table-cell">
+                                    <span class="badge bg-{% if transaction.status == 'COMPLETED' %}success{% else %}warning{% endif %}">
+                                        {{ transaction.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <p class="text-muted mb-0">No transactions yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Quick Stats -->
+<div class="d-md-none mt-4">
+    <div class="card">
+        <div class="card-body">
+            <h6 class="card-title">Quick Stats</h6>
+            <div class="row text-center">
+                <div class="col-4">
+                    <div class="border-end">
+                        <div class="text-primary fw-bold">{{ accounts|length }}</div>
+                        <small class="text-muted">Accounts</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="border-end">
+                        <div class="text-success fw-bold">
+                            {% if accounts %}₹{{ accounts.0.balance }}{% else %}₹0{% endif %}
+                        </div>
+                        <small class="text-muted">Balance</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div>
+                        <div class="text-info fw-bold">{{ transactions|length }}</div>
+                        <small class="text-muted">Transactions</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

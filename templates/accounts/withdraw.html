@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Withdraw Money - BankShield{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Withdraw Money</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Current Balance:</strong> ₹{{ current_balance }}<br>
+                    <strong>Note:</strong> Withdrawals require IP whitelisting. 
+                    Make sure your current IP is added to <a href="{% url 'ip_whitelist' %}">IP Whitelist</a>.
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-warning w-100 mt-3">
+                        💰 Withdraw Money
+                    </button>
+                </form>
+                
+                <div class="mt-3">
+                    <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary w-100">
+                        Back to Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5>Withdrawal Guidelines</h5>
+                <ul class="mb-0">
+                    <li>Minimum withdrawal: ₹0.01</li>
+                    <li>Withdrawals are processed immediately</li>
+                    <li>Your IP address must be whitelisted</li>
+                    <li>Email verification is required</li>
+                    <li>Transaction history is recorded for security</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

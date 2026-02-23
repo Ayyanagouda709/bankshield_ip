@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Verify OTP - BankShield{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header text-center">
+                <h4 class="mb-0">Verify IP Address</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info text-center">
+                    <h5>🔒 Verification Required</h5>
+                    <p class="mb-1">Adding new IP address:</p>
+                    <p class="mb-2"><strong><code>{{ pending_ip }}</code></strong></p>
+                    <p class="mb-0 small">6-digit code sent to your email</p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Enter Verification Code</label>
+                        {{ form.otp }}
+                        {% if form.otp.help_text %}
+                        <div class="form-text text-center">{{ form.otp.help_text }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            ✅ Verify & Add IP
+                        </button>
+                        <a href="{% url 'resend_otp' %}" class="btn btn-outline-primary">
+                            🔄 Resend OTP
+                        </a>
+                        <a href="{% url 'ip_whitelist' %}" class="btn btn-outline-secondary">
+                            ↩ Cancel
+                        </a>
+                    </div>
+                </form>
+                
+                <div class="mt-4">
+                    <div class="alert alert-warning small">
+                        <h6 class="alert-heading">Security Notice:</h6>
+                        <ul class="mb-0">
+                            <li>Code expires in 10 minutes</li>
+                            <li>Keep verification codes confidential</li>
+                            <li>Only add trusted IP addresses</li>
+                            <li>You can remove IPs anytime</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}IP Whitelist - BankShield{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h4 class="mb-0">Add IP Address</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-primary mb-3">
+                    <strong>Your Current IP:</strong> <code>{{ current_ip }}</code>
+                </div>
+                <div class="alert alert-info small">
+                    <strong>Note:</strong> Adding a new IP address requires OTP verification sent to your email.
+                </div>
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">
+                            <span class="d-none d-sm-inline">🔒 Add IP with OTP Verification</span>
+                            <span class="d-inline d-sm-none">🔒 Verify IP</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-12 col-lg-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h4 class="mb-0">Whitelisted IPs</h4>
+                <span class="badge bg-primary">{{ whitelisted_ips|length }}</span>
+            </div>
+            <div class="card-body">
+                {% if whitelisted_ips %}
+                <div class="list-group list-group-flush">
+                    {% for ip in whitelisted_ips %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                        <div class="d-flex align-items-center">
+                            <code class="me-2">{{ ip }}</code>
+                            {% if ip == current_ip %}
+                            <span class="badge bg-success">Current</span>
+                            {% endif %}
+                        </div>
+                        <form method="post" action="{% url 'remove_ip' ip %}" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm" 
+                                    onclick="return confirm('Remove {{ ip }} from whitelist?')">
+                                <span class="d-none d-sm-inline">Remove</span>
+                                <span class="d-inline d-sm-none">×</span>
+                            </button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <p class="text-muted mb-2">No IP addresses whitelisted yet.</p>
+                    <small class="text-muted">Add your first IP address to enable transactions</small>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-warning">
+            <h5 class="alert-heading">Enhanced Security Information</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="mb-2 mb-md-0">
+                        <li><strong>OTP Verification:</strong> Email verification for new IPs</li>
+                        <li><strong>IP Protection:</strong> Only whitelisted IPs can transact</li>
+                        <li><strong>Time Limit:</strong> OTPs expire after 10 minutes</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="mb-0">
+                        <li><strong>Email Security:</strong> OTPs sent to registered email</li>
+                        <li><strong>Multiple IPs:</strong> Whitelist multiple addresses</li>
+                        <li><strong>Management:</strong> Remove unused IPs regularly</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

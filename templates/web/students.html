@@ -1,0 +1,86 @@
+{% extends 'web/base.html' %}
+
+{% block title %}Students - Secure Banking Application{% endblock %}
+
+{% block content %}
+<!-- Students Header -->
+<section class="py-5 bg-primary text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold mb-3">Project Contributors</h1>
+                <p class="lead">Meet the talented students from top universities who developed this secure banking application</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Students List -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2>Student Contributors ({{ total_students }})</h2>
+                    <span class="badge bg-primary fs-6">Total: {{ total_students }}</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            {% for student in students %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card student-card h-100 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="student-avatar display-1 mb-3">{{ student.avatar }}</div>
+                        <h4 class="card-title mb-2">{{ student.name }}</h4>
+                        <p class="text-muted mb-3">{{ student.course }}</p>
+                        
+                        <div class="mb-3">
+                            <span class="badge college-badge">{{ student.college }}</span>
+                        </div>
+                        
+                        <div class="student-info">
+                            <p class="mb-1"><strong>Student ID:</strong> {{ student.id }}</p>
+                            <p class="mb-0"><strong>Role:</strong> {{ student.role }}</p>
+                        </div>
+                    </div>
+                    <div class="card-footer bg-transparent text-center">
+                        <small class="text-muted">Contributing to Secure Banking Project</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <!-- Statistics -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Project Statistics</h5>
+                        <div class="row text-center">
+                            <div class="col-md-3">
+                                <div class="stats-number">{{ total_students }}</div>
+                                <p class="text-muted">Contributors</p>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stats-number">6</div>
+                                <p class="text-muted">Universities</p>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stats-number">15+</div>
+                                <p class="text-muted">Features</p>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stats-number">100%</div>
+                                <p class="text-muted">Secure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

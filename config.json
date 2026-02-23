@@ -1,0 +1,7 @@
+{
+    "SECRET_KEY": "django-insecure-248fbec+4mg%m%l&l66=9wykt4=aeyhtehz7xx%5s7bav3xzg!",
+    "EMAIL_HOST": "smtp.gmail.com",
+    "EMAIL_HOST_USER": "bankshield2025@gmail.com",
+    "EMAIL_HOST_PASSWORD": "mwhqimwwtahqwzhv",
+    "IPINFO_ACCESS_TOKEN": "1dda5a116bd30d"
+}

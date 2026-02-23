@@ -1,0 +1,68 @@
+{% extends 'web/base.html' %}
+
+{% block title %}About - Secure Banking Application{% endblock %}
+
+{% block content %}
+<!-- About Header -->
+<section class="py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 fw-bold mb-3">About The Project</h1>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Project Description -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-5">
+                        <h2 class="mb-4">Project Overview</h2>
+                        <p class="lead mb-4">
+                            About the project what you add here will be displayed there
+                        </p>
+                        
+                        <h4 class="mt-5 mb-3">🎯 Project Objectives</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Implement multi-layer security architecture</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Demonstrate real-time security monitoring</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Provide secure transaction processing</li>
+                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Showcase advanced authentication mechanisms</li>
+                        </ul>
+
+                        <h4 class="mt-5 mb-3">🛡️ Security Features</h4>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul>
+                                    <li>IP Address Whitelisting</li>
+                                    <li>Email Verification System</li>
+                                    <li>OTP-based Authentication</li>
+                                    <li>Real-time Security Alerts</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul>
+                                    <li>Password Reset with Token</li>
+                                    <li>IP Geolocation Tracking</li>
+                                    <li>Session Management</li>
+                                    <li>Encrypted Communications</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-4">
+                            <h5><i class="fas fa-info-circle me-2"></i>Note</h5>
+                            This is an educational project and should not be used for real financial transactions 
+                            without proper security audits and compliance checks.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

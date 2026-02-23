@@ -1,0 +1,51 @@
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+    .container {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+    
+    .card {
+        border: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .card-header {
+        padding: 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .btn-lg {
+        padding: 0.75rem 1rem;
+    }
+    
+    /* Improve form elements on mobile */
+    .form-control {
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+    
+    /* Better table responsiveness */
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+}
+
+/* Touch-friendly buttons */
+.btn {
+    padding: 0.5rem 1rem;
+    min-height: 44px; /* Minimum touch target size */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Improve readability on mobile */
+@media (max-width: 576px) {
+    h2 { font-size: 1.5rem; }
+    h4 { font-size: 1.25rem; }
+    h5 { font-size: 1.1rem; }
+    .alert { font-size: 0.9rem; }
+}
